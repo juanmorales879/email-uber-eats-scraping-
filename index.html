@@ -1,0 +1,96 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uber Eats Receipt Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <main class="app">
+      <header class="hero">
+        <div class="title-block">
+          <p class="eyebrow">Local-only Gmail Analyzer</p>
+          <h1>Uber Eats Receipt Dashboard</h1>
+          <p class="subhead">
+            Connect your Gmail, scan Uber Eats receipts, and see delivery and service fees
+            alongside your total paid per order.
+          </p>
+        </div>
+        <div class="setup-card">
+          <h2>Setup</h2>
+          <ol>
+            <li>Create a Google Cloud OAuth Client ID (Web).</li>
+            <li>Add your local origin as an authorized JavaScript origin.</li>
+            <li>Paste the Client ID below.</li>
+          </ol>
+          <div class="field">
+            <label for="clientId">Google OAuth Client ID</label>
+            <input id="clientId" type="text" placeholder="xxxx.apps.googleusercontent.com" />
+          </div>
+          <div class="actions">
+            <button id="saveClientId" class="btn secondary">Save Client ID</button>
+            <button id="connectGmail" class="btn primary">Connect Gmail</button>
+          </div>
+          <p class="note">Runs fully in your browser. Data stays on this device.</p>
+        </div>
+      </header>
+
+      <section class="controls">
+        <div class="field">
+          <label for="searchQuery">Gmail Search</label>
+          <input id="searchQuery" type="text" />
+        </div>
+        <div class="actions">
+          <button id="sync" class="btn primary">Scan Gmail</button>
+          <button id="clearCache" class="btn ghost">Clear Local Cache</button>
+        </div>
+        <div id="status" class="status">Not connected.</div>
+      </section>
+
+      <section class="summary">
+        <div class="card">
+          <p class="card-label">Total Paid (AFV)</p>
+          <p id="totalPaid" class="card-value">$0.00</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Delivery Fees</p>
+          <p id="deliveryFees" class="card-value">$0.00</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Service Fees</p>
+          <p id="serviceFees" class="card-value">$0.00</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Orders Parsed</p>
+          <p id="orderCount" class="card-value">0</p>
+        </div>
+      </section>
+
+      <section class="data">
+        <div class="data-header">
+          <h2>Receipts</h2>
+          <div class="field">
+            <label for="groupBy">Group By</label>
+            <select id="groupBy">
+              <option value="orders">Orders</option>
+              <option value="year">Year</option>
+              <option value="restaurant">Restaurant</option>
+            </select>
+          </div>
+        </div>
+        <div class="table" id="table"></div>
+      </section>
+
+      <section class="detail">
+        <h2>Order Detail</h2>
+        <div id="detailContent" class="detail-content">Select an order to view details.</div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
